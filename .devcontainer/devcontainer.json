@@ -1,17 +1,17 @@
 {
-  "name": "communication-comparisoin",
+  "name": "communication-comparison",
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "remoteUser": "user",
+  "remoteUser": "dev",
   "runArgs": [
     "--network=host",
     "--ipc=host",
     "--volume=/tmp/.X11-unix:/tmp/.X11-unix",
     "--privileged"
   ],
-  "workspaceMount": "source=${localWorkspaceFolder}/,target=/home/user/ws/src/communication_comparison,type=bind,consistency=cached",
-  "workspaceFolder": "/home/user/ws/src/communication_comparison",
+  "workspaceMount": "source=${localWorkspaceFolder}/,target=/home/dev/ws/src/communication_comparison,type=bind,consistency=cached",
+  "workspaceFolder": "/home/dev/ws/src/communication_comparison",
   "containerEnv": {
     "DISPLAY": "${localEnv:DISPLAY}",
     "ROS_DOMAIN_ID": "${localEnv:ROS_DOMAIN_ID:0}"

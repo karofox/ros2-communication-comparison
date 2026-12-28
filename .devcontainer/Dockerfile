@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 FROM ubuntu:26.04
 
-ARG USERNAME=user
-ARG USER_UID=1001
+ARG USERNAME=dev
+ARG USER_UID=1000
 ARG USER_GID=${USER_UID}
 
 ENV ROS_DISTRO=lyrical
@@ -32,7 +32,8 @@ RUN locale-gen en_US en_US.UTF-8 && \
 RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
 RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" > /etc/apt/sources.list.d/ros2.list
 
-RUN groupadd --gid ${USER_GID} ${USERNAME} \
+RUN userdel -r ubuntu \
+    && groupadd --gid ${USER_GID} ${USERNAME} \
     && useradd -s /bin/bash --uid ${USER_UID} --gid ${USER_GID} -m ${USERNAME} \
     && echo ${USERNAME} ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/${USERNAME} \
     && chmod 0440 /etc/sudoers.d/${USERNAME}
@@ -46,19 +47,22 @@ RUN sudo apt-get update && sudo apt-get upgrade -y \
     ros-dev-tools \
     && sudo rm -rf /var/lib/apt/lists/*
 
-RUN echo "source \"/opt/ros/${ROS_DISTRO}/setup.bash\"" >> "/home/${USERNAME}/.bashrc"
-
 ARG PROJECT_NAME=communication_comparison
 ENV ROS_WS=/home/${USERNAME}/ws
-WORKDIR ${ROS_WS}/src
 
+WORKDIR ${ROS_WS}
+RUN source "/opt/ros/${ROS_DISTRO}/setup.bash" && \
+    colcon build --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=1
+
+WORKDIR ${ROS_WS}/src
 COPY --chown=${USERNAME} . ${PROJECT_NAME}
 WORKDIR ${ROS_WS}/src/${PROJECT_NAME}
 
 RUN source "/opt/ros/${ROS_DISTRO}/setup.bash" && \
-    scripts/build.sh
+    colcon build --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=1
 
 RUN echo "source \"/opt/ros/${ROS_DISTRO}/setup.bash\"" >> "/home/${USERNAME}/.bashrc" && \
+    echo "source \"${ROS_WS}/install/setup.bash\"" >> "/home/${USERNAME}/.bashrc" && \
     echo "source \"${ROS_WS}/src/${PROJECT_NAME}/install/setup.bash\"" >> "/home/${USERNAME}/.bashrc"
 
 CMD ["/bin/bash"]
