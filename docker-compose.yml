@@ -1,0 +1,44 @@
+services:
+  sniffer:
+    image: nicolaka/netshoot
+    network_mode: host
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./captures:/captures
+    command:
+      - sh
+      - -c
+      - |
+        FILE="ros_$$(date +%Y-%m-%d_%H-%M-%S).pcap"
+        rm -f /captures/latest.pcap
+        ln -s "$$FILE" /captures/latest.pcap
+        exec tcpdump -i ros2bridge -U -Z root -w "/captures/$$FILE"
+    healthcheck:
+      test: ["CMD", "test", "-s", "/captures/latest.pcap"]
+      interval: 1s
+      retries: 10
+
+  talker:
+    build: .
+    image: ros2-communication-comparison
+    networks:
+      - rosnet
+    command: bash -c "source /home/dev/ws/src/communication_comparison/install/setup.bash && exec ros2 run basic_communication talker"
+    depends_on:
+      sniffer:
+        condition: service_healthy
+
+  listener:
+    image: ros2-communication-comparison
+    networks:
+      - rosnet
+    command: bash -c "source /home/dev/ws/src/communication_comparison/install/setup.bash && exec ros2 run basic_communication listener"
+    depends_on:
+      sniffer:
+        condition: service_healthy
+
+networks:
+  rosnet:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: ros2bridge
