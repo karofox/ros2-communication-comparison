@@ -48,4 +48,17 @@ RUN sudo apt-get update && sudo apt-get upgrade -y \
 
 RUN echo "source \"/opt/ros/${ROS_DISTRO}/setup.bash\"" >> "/home/${USERNAME}/.bashrc"
 
+ARG PROJECT_NAME=communication-comparison
+ENV ROS_WS=/home/${USERNAME}/ws
+WORKDIR ${ROS_WS}/src
+
+COPY --chown=${USERNAME} . ${PROJECT_NAME}
+WORKDIR ${ROS_WS}/src/${PROJECT_NAME}
+
+RUN source "/opt/ros/${ROS_DISTRO}/setup.bash" && \
+    scripts/build.sh
+
+RUN echo "source \"/opt/ros/${ROS_DISTRO}/setup.bash\"" >> "/home/${USERNAME}/.bashrc" && \
+    echo "source \"${ROS_WS}/src/${PROJECT_NAME}/install/setup.bash\"" >> "/home/${USERNAME}/.bashrc"
+
 CMD ["/bin/bash"]
