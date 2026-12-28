@@ -1,0 +1,19 @@
+services:
+  talker:
+    build: .
+    image: ros2-communication-comparison
+    networks:
+      - rosnet
+    command: bash -c "source /opt/ros/lyrical/setup.bash && exec ros2 run basic_communication talker"
+  
+  listener:
+    image: ros2-communication-comparison
+    networks:
+      - rosnet
+    command: bash -c "source /opt/ros/lyrical/setup.bash && exec ros2 run basic_communication listener"
+
+networks:
+  rosnet:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: ros2bridge
