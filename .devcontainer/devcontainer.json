@@ -1,0 +1,30 @@
+{
+  "name": "communication-comparisoin",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "user",
+  "runArgs": [
+    "--network=host",
+    "--ipc=host",
+    "--volume=/tmp/.X11-unix:/tmp/.X11-unix",
+    "--privileged"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder}/,target=/home/user/ws/src/communication_comparison,type=bind,consistency=cached",
+  "workspaceFolder": "/home/user/ws/src/communication_comparison",
+  "containerEnv": {
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "ROS_DOMAIN_ID": "${localEnv:ROS_DOMAIN_ID:0}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "redhat.vscode-xml",
+        "ms-azuretools.vscode-containers"
+      ]
+    }
+  },
+  "onCreateCommand": "./scripts/build.sh ./ --symlink-install"
+}

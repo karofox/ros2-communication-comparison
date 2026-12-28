@@ -48,7 +48,7 @@ RUN sudo apt-get update && sudo apt-get upgrade -y \
 
 RUN echo "source \"/opt/ros/${ROS_DISTRO}/setup.bash\"" >> "/home/${USERNAME}/.bashrc"
 
-ARG PROJECT_NAME=communication-comparison
+ARG PROJECT_NAME=communication_comparison
 ENV ROS_WS=/home/${USERNAME}/ws
 WORKDIR ${ROS_WS}/src
 
