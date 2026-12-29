@@ -3,3 +3,4 @@ install
 log
 
 captures
+.vscode/settings.json
