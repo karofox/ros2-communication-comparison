@@ -13,7 +13,7 @@ public:
     BasicPublisher()
         : Node("basic_publisher"), count_(0)
     {
-        publisher_ = this->create_publisher<std_msgs::msg::String>("topic", 10);
+        publisher_ = this->create_publisher<std_msgs::msg::String>("chatter", 10);
         auto timer_callback =
             [this]() -> void
         {
