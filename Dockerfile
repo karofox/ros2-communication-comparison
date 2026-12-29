@@ -23,6 +23,7 @@ RUN apt-get update && apt-get -y --quiet --no-install-recommends install \
     locales \
     software-properties-common \
     sudo \
+    libssl-dev \
     && rm -rf /var/lib/apt/lists/*
 
 RUN locale-gen en_US en_US.UTF-8 && \
@@ -52,7 +53,8 @@ ENV ROS_WS=/home/${USERNAME}/ws
 
 WORKDIR ${ROS_WS}
 RUN source "/opt/ros/${ROS_DISTRO}/setup.bash" && \
-    colcon build --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=1
+    colcon build --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=1 && \
+    colcon build --cmake-args -DSECURITY=ON --packages-select fastdds rmw_fastrtps_cpp rmw_fastrtps_dynamic_cpp rmw_fastrtps_shared_cpp
 
 WORKDIR ${ROS_WS}/src
 COPY --chown=${USERNAME} . ${PROJECT_NAME}
