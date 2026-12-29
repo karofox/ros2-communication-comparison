@@ -65,6 +65,10 @@ RUN source "/opt/ros/${ROS_DISTRO}/setup.bash" && \
 
 RUN echo "source \"/opt/ros/${ROS_DISTRO}/setup.bash\"" >> "/home/${USERNAME}/.bashrc" && \
     echo "source \"${ROS_WS}/install/setup.bash\"" >> "/home/${USERNAME}/.bashrc" && \
-    echo "source \"${ROS_WS}/src/${PROJECT_NAME}/install/setup.bash\"" >> "/home/${USERNAME}/.bashrc"
+    echo "source \"${ROS_WS}/src/${PROJECT_NAME}/install/setup.bash\"" >> "/home/${USERNAME}/.bashrc" && \
+    echo "export ROS_SECURITY_KEYSTORE=\"${ROS_WS}/src/${PROJECT_NAME}/src/basic_keystore\"" >> "/home/${USERNAME}/.bashrc" && \
+    echo "export ROS_SECURITY_ENABLE=true" >> "/home/${USERNAME}/.bashrc" && \
+    echo "export ROS_SECURITY_STRATEGY=Enforce" >> "/home/${USERNAME}/.bashrc" && \
+    echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> "/home/${USERNAME}/.bashrc"
 
 CMD ["/bin/bash"]
