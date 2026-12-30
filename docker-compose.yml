@@ -1,5 +1,12 @@
-x-ros-env: &ros-env
-  ROS_DOMAIN_ID: 42
+x-ros-node: &ros-node
+  image: ros2-communication-comparison
+  networks:
+    - rosnet
+  environment:
+    ROS_DOMAIN_ID: 42
+  depends_on:
+    sniffer:
+      condition: service_healthy
 
 services:
   sniffer:
@@ -22,34 +29,16 @@ services:
       retries: 10
 
   talker:
+    <<: *ros-node
     build: .
-    image: ros2-communication-comparison
-    networks:
-      - rosnet
-    environment:
-      <<: *ros-env
     command: ros2 run basic_communication talker --ros-args --enclave /basic_publisher
-    depends_on:
-      sniffer:
-        condition: service_healthy
 
   listener:
-    image: ros2-communication-comparison
-    networks:
-      - rosnet
-    environment:
-      <<: *ros-env
+    <<: *ros-node
     command: ros2 run basic_communication listener --ros-args --enclave /basic_subscriber
-    depends_on:
-      sniffer:
-        condition: service_healthy
 
   attacker:
-    image: ros2-communication-comparison
-    networks:
-      - rosnet
-    environment:
-      <<: *ros-env
+    <<: *ros-node
     command: bash -c "sleep 10 && exec ros2 run basic_communication listener --ros-args -r __node:=attacker"
     depends_on:
       - talker
