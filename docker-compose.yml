@@ -37,6 +37,15 @@ services:
       sniffer:
         condition: service_healthy
 
+  attacker:
+    image: ros2-communication-comparison
+    networks:
+      - rosnet
+    command: bash -c "source /home/dev/ws/src/communication_comparison/install/setup.bash && sleep 10 && exec ros2 run basic_communication listener --ros-args -r __node:=attacker"
+    depends_on:
+      - talker
+      - listener
+
 networks:
   rosnet:
     driver: bridge
