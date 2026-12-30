@@ -28,7 +28,7 @@ services:
       - rosnet
     environment:
       <<: *ros-env
-    command: bash -c "source /home/dev/ws/src/communication_comparison/install/setup.bash && exec ros2 run basic_communication talker --ros-args --enclave /basic_publisher"
+    command: ros2 run basic_communication talker --ros-args --enclave /basic_publisher
     depends_on:
       sniffer:
         condition: service_healthy
@@ -39,7 +39,7 @@ services:
       - rosnet
     environment:
       <<: *ros-env
-    command: bash -c "source /home/dev/ws/src/communication_comparison/install/setup.bash && exec ros2 run basic_communication listener --ros-args --enclave /basic_subscriber"
+    command: ros2 run basic_communication listener --ros-args --enclave /basic_subscriber
     depends_on:
       sniffer:
         condition: service_healthy
@@ -50,7 +50,7 @@ services:
       - rosnet
     environment:
       <<: *ros-env
-    command: bash -c "source /home/dev/ws/src/communication_comparison/install/setup.bash && sleep 10 && exec ros2 run basic_communication listener --ros-args -r __node:=attacker"
+    command: bash -c "sleep 10 && exec ros2 run basic_communication listener --ros-args -r __node:=attacker"
     depends_on:
       - talker
       - listener

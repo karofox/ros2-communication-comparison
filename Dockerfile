@@ -71,4 +71,7 @@ RUN echo "source \"/opt/ros/${ROS_DISTRO}/setup.bash\"" >> "/home/${USERNAME}/.b
     echo "export ROS_SECURITY_STRATEGY=Enforce" >> "/home/${USERNAME}/.bashrc" && \
     echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> "/home/${USERNAME}/.bashrc"
 
+COPY --chmod=755 scripts/entrypoint.sh /entrypoint.sh
+ENTRYPOINT [ "/entrypoint.sh" ]
+
 CMD ["/bin/bash"]
