@@ -1,0 +1,18 @@
+services:
+  sniffer:
+    environment:
+      SCENARIO: foreign-ca
+  attacker:
+    environment:
+      ROS_SECURITY_ENABLE: "true"
+      ROS_SECURITY_STRATEGY: Enforce
+      ROS_SECURITY_KEYSTORE: /tmp/attacker_keystore
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        ros2 security create_keystore /tmp/attacker_keystore
+        ros2 security create_enclave /tmp/attacker_keystore /basic_subscriber
+        sleep 10
+        exec ros2 run basic_communication listener --ros-args -r __node:=attacker --enclave /basic_subscriber

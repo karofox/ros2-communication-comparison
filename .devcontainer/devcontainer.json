@@ -14,7 +14,10 @@
   "workspaceFolder": "/home/dev/ws/src/communication_comparison",
   "containerEnv": {
     "DISPLAY": "${localEnv:DISPLAY}",
-    "ROS_DOMAIN_ID": "${localEnv:ROS_DOMAIN_ID:0}"
+    "ROS_DOMAIN_ID": "42",
+    "ROS_SECURITY_ENABLE": "true",
+    "ROS_SECURITY_STRATEGY": "Enforce",
+    "ROS_SECURITY_KEYSTORE": "/home/dev/ws/src/communication_comparison/src/basic_keystore"
   },
   "customizations": {
     "vscode": {

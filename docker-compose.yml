@@ -1,41 +1,45 @@
+x-ros-node: &ros-node
+  image: ros2-communication-comparison
+  networks:
+    - rosnet
+  environment:
+    ROS_DOMAIN_ID: 42
+  depends_on:
+    sniffer:
+      condition: service_healthy
+
 services:
   sniffer:
     image: nicolaka/netshoot
     network_mode: host
     cap_add: [NET_ADMIN, NET_RAW]
+    environment:
+      INTERFACE: ros2bridge
+      SCENARIO: default
     volumes:
       - ./captures:/captures
-    command:
-      - sh
-      - -c
-      - |
-        FILE="ros_$$(date +%Y-%m-%d_%H-%M-%S).pcap"
-        rm -f /captures/latest.pcap
-        ln -s "$$FILE" /captures/latest.pcap
-        exec tcpdump -i ros2bridge -U -Z root -w "/captures/$$FILE"
+      - ./scripts/sniff.sh:/sniff.sh:ro
+    command: sh /sniff.sh
     healthcheck:
       test: ["CMD", "test", "-s", "/captures/latest.pcap"]
       interval: 1s
       retries: 10
 
   talker:
+    <<: *ros-node
     build: .
-    image: ros2-communication-comparison
-    networks:
-      - rosnet
-    command: bash -c "source /home/dev/ws/src/communication_comparison/install/setup.bash && exec ros2 run basic_communication talker --ros-args --enclave /basic_publisher"
-    depends_on:
-      sniffer:
-        condition: service_healthy
+    command: ros2 run basic_communication talker --ros-args --enclave /basic_publisher
 
   listener:
-    image: ros2-communication-comparison
-    networks:
-      - rosnet
-    command: bash -c "source /home/dev/ws/src/communication_comparison/install/setup.bash && exec ros2 run basic_communication listener --ros-args --enclave /basic_subscriber"
+    <<: *ros-node
+    command: ros2 run basic_communication listener --ros-args --enclave /basic_subscriber
+
+  attacker:
+    <<: *ros-node
+    command: bash -c "sleep 10 && exec ros2 run basic_communication listener --ros-args -r __node:=attacker"
     depends_on:
-      sniffer:
-        condition: service_healthy
+      - talker
+      - listener
 
 networks:
   rosnet:
