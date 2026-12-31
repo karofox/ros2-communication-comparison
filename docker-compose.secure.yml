@@ -8,6 +8,10 @@ x-secure: &secure
     - ./src/basic_keystore/public:/keystore/public:ro
 
 services:
+  sniffer:
+    environment:
+      SCENARIO: secure
+
   talker:
     <<: *secure
   
