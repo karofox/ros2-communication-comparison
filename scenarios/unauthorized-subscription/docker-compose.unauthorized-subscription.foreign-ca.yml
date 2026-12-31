@@ -12,6 +12,7 @@ services:
       - -c
       - |
         set -e
+        rm -rf /tmp/attacker_keystore
         ros2 security create_keystore /tmp/attacker_keystore
         ros2 security create_enclave /tmp/attacker_keystore /basic_subscriber
         sleep 10
