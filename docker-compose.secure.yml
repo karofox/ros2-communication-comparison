@@ -10,7 +10,7 @@ x-secure: &secure
 services:
   sniffer:
     environment:
-      SCENARIO: secure
+      VARIANT: secure
 
   talker:
     <<: *secure

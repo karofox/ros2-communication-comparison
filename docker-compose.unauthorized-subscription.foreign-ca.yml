@@ -1,7 +1,7 @@
 services:
   sniffer:
     environment:
-      SCENARIO: foreign-ca
+      VARIANT: foreign-ca
   attacker:
     environment:
       ROS_SECURITY_ENABLE: "true"
