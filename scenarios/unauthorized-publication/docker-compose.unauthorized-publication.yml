@@ -7,7 +7,9 @@ services:
     extends:
       file: docker-compose.yml
       service: listener
-    command: >
-      bash -c "sleep 10 &&
-      exec ros2 topic pub --rate 2 --node-name attacker
-      /chatter std_msgs/msg/String '{data: Message from attacker}'"
+    command:
+      - bash
+      - -c
+      - |
+        sleep 10
+        exec ros2 topic pub --rate 2 --node-name attacker /chatter std_msgs/msg/String '{data: Message from attacker}'

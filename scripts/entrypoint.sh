@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
 
-source "${ROS_WS}/src/communication_comparison/install/setup.bash" --
+source "${ROS_WS}/src/${PROJECT_NAME}/install/setup.bash" --
 
 exec "$@"

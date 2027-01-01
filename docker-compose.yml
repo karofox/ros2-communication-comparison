@@ -29,11 +29,11 @@ services:
   talker:
     <<: *ros-node
     build: .
-    command: ros2 run basic_communication talker --ros-args --enclave /basic_publisher
+    command: ros2 run basic_communication talker
 
   listener:
     <<: *ros-node
-    command: ros2 run basic_communication listener --ros-args --enclave /basic_subscriber
+    command: ros2 run basic_communication listener
 
 networks:
   rosnet:

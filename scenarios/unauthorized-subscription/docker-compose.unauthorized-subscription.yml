@@ -7,4 +7,9 @@ services:
     extends:
       file: docker-compose.yml
       service: listener
-    command: bash -c "sleep 10 && exec ros2 run basic_communication listener --ros-args -r __node:=attacker"
+    command:
+      - bash
+      - -c
+      - |
+        sleep 10
+        exec ros2 run basic_communication listener --ros-args -r __node:=attacker

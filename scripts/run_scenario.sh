@@ -57,7 +57,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         -t|--timeout)
-            TIMEOUT="$DEFAULT_TIMEOUT"
+            TIMEOUT="${DEFAULT_TIMEOUT}"
             shift
             if [[ "${1:-}" =~ ^[1-9][0-9]*$ ]]; then
                 TIMEOUT="$1"
@@ -74,29 +74,29 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-[[ -n "$SCENARIO" ]] || fail "--scenario is required"
+[[ -n "${SCENARIO}" ]] || fail "--scenario is required"
 
 SCENARIO_FILE="scenarios/${SCENARIO}/docker-compose.${SCENARIO}"
 COMPOSE_FILES=(-f docker-compose.yml)
 
-if [[ "$VARIANT" != "default" ]]; then
+if [[ "${VARIANT}" != "default" ]]; then
     COMPOSE_FILES+=(-f docker-compose.secure.yml)
 fi
 
 COMPOSE_FILES+=(-f "${SCENARIO_FILE}.yml")
 
-if [[ "$VARIANT" != "default" && "$VARIANT" != "secure" ]]; then
+if [[ "${VARIANT}" != "default" && "${VARIANT}" != "secure" ]]; then
     COMPOSE_FILES+=(-f "${SCENARIO_FILE}.${VARIANT}.yml")
 fi
 
 for file in "${COMPOSE_FILES[@]}"; do
-    [[ "$file" == "-f" || -f "$file" ]] || fail "file not found: $file"
+    [[ "${file}" == "-f" || -f "${file}" ]] || fail "file not found: ${file}"
 done
 
-if [[ -n "$TIMEOUT" ]]; then
-    (sleep "$TIMEOUT" && docker compose "${COMPOSE_FILES[@]}" stop) &
+if [[ -n "${TIMEOUT}" ]]; then
+    (sleep "${TIMEOUT}" && docker compose "${COMPOSE_FILES[@]}" stop) &
     STOP_PID=$!
-    trap 'kill "$STOP_PID" 2>/dev/null || true' EXIT
+    trap 'kill "${STOP_PID}" 2>/dev/null || true' EXIT
 fi
 
 docker compose "${COMPOSE_FILES[@]}" up --force-recreate --remove-orphans
