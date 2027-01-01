@@ -1,0 +1,14 @@
+x-sign-only: &sign-only
+  volumes:
+    - ./security/basic_keystore/enclaves/governance.sign-only.p7s:/keystore/enclaves/governance.p7s:ro
+
+services:
+  sniffer:
+    environment:
+      VARIANT: sign-only
+  
+  talker:
+    <<: *sign-only
+  
+  listener:
+    <<: *sign-only

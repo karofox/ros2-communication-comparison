@@ -20,9 +20,11 @@ docker run --rm \
             ros2 security create_enclave basic_keystore "$enclave"
             ros2 security create_permission basic_keystore "$enclave" policies/basic_communication.policy.xml
         done
-        openssl smime -sign -text \
-            -in governance/governance.origin-authentication.xml \
-            -out basic_keystore/enclaves/governance.origin-authentication.p7s \
-            -signer basic_keystore/public/permissions_ca.cert.pem \
-            -inkey basic_keystore/private/permissions_ca.key.pem
+        for governance in origin-authentication sign-only; do
+            openssl smime -sign -text \
+                -in governance/governance.$governance.xml \
+                -out basic_keystore/enclaves/governance.$governance.p7s \
+                -signer basic_keystore/public/permissions_ca.cert.pem \
+                -inkey basic_keystore/private/permissions_ca.key.pem
+        done
     '

@@ -23,7 +23,7 @@ ros2 run basic_communication listener --ros-args --enclave /basic_subscriber
 
 ## Running the scenarios
 
-Each scenario starts a talker, a listener and a sniffer that records the traffic. The unauthorized access scenarios also start an attacker.
+Each scenario starts a talker, a listener and a sniffer that records the traffic. The `unauthorized-subscription` and `unauthorized-publication` scenarios also start an attacker.
 
 Build the image first:
 
@@ -89,6 +89,22 @@ Shows how messages are protected against modification and impersonation of the s
 ./scripts/run_scenario.sh tampering
 ./scripts/run_scenario.sh tampering secure
 ./scripts/run_scenario.sh tampering origin-authentication
+```
+
+### `unauthorized-data-access`
+
+Shows whether the message content can be read from captured traffic. There is no attacker, because the sniffer already has access to the network.
+
+| Variant | Protection | Is the content readable in the capture? |
+|---|---|---|
+| `default` | none | yes |
+| `secure` | authentication and encryption | no |
+| `sign-only` | authentication without encryption | yes |
+
+```sh
+./scripts/run_scenario.sh unauthorized-data-access
+./scripts/run_scenario.sh unauthorized-data-access secure
+./scripts/run_scenario.sh unauthorized-data-access sign-only
 ```
 
 ## Captures
