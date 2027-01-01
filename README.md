@@ -34,10 +34,10 @@ docker compose build
 Then choose a scenario and a variant:
 
 ```sh
-./scripts/run_scenario.sh <scenario> [variant]
+./scripts/run_scenario.sh -s <scenario> [-v <variant>] [-t [seconds]]
 ```
 
-Let it run for about 30 seconds, then stop it with `Ctrl+C`. Without a variant, the script uses `default`, which runs without SROS2. All other variants use SROS2 on the talker and the listener, and require the keystore described in [Generating the keys](#generating-the-keys).
+With `-t`, the scenario stops automatically after the given number of seconds (30 if no value is given). Without it, stop the scenario with `Ctrl+C`. Use `--help` to see all options.Without a variant, the script uses `default`, which runs without SROS2. All other variants use SROS2 on the talker and the listener, and require the keystore described in [Generating the keys](#generating-the-keys).
 
 To run only the talker, the listener and the sniffer, use `docker compose up`.
 
@@ -52,9 +52,9 @@ The attacker subscribes to the `chatter` topic and tries to read the messages.
 | `foreign-ca` | certificate for `/basic_subscriber` issued by an untrusted CA | no |
 
 ```sh
-./scripts/run_scenario.sh unauthorized-subscription
-./scripts/run_scenario.sh unauthorized-subscription secure
-./scripts/run_scenario.sh unauthorized-subscription foreign-ca
+./scripts/run_scenario.sh -s unauthorized-subscription
+./scripts/run_scenario.sh -s unauthorized-subscription -v secure
+./scripts/run_scenario.sh -s unauthorized-subscription -v foreign-ca
 ```
 
 ### `unauthorized-publication`
@@ -69,10 +69,10 @@ The attacker publishes `Message from attacker` to the `chatter` topic.
 | `no-publish-permission` | valid `/basic_subscriber` credentials, no permission to publish | no |
 
 ```sh
-./scripts/run_scenario.sh unauthorized-publication
-./scripts/run_scenario.sh unauthorized-publication secure
-./scripts/run_scenario.sh unauthorized-publication foreign-ca
-./scripts/run_scenario.sh unauthorized-publication no-publish-permission
+./scripts/run_scenario.sh -s unauthorized-publication
+./scripts/run_scenario.sh -s unauthorized-publication -v secure
+./scripts/run_scenario.sh -s unauthorized-publication -v foreign-ca
+./scripts/run_scenario.sh -s unauthorized-publication -v no-publish-permission
 ```
 
 ### `tampering`
@@ -86,9 +86,9 @@ Shows how messages are protected against modification and impersonation of the s
 | `origin-authentication` | common MAC and a separate MAC for each receiver |
 
 ```sh
-./scripts/run_scenario.sh tampering
-./scripts/run_scenario.sh tampering secure
-./scripts/run_scenario.sh tampering origin-authentication
+./scripts/run_scenario.sh -s tampering
+./scripts/run_scenario.sh -s tampering -v secure
+./scripts/run_scenario.sh -s tampering -v origin-authentication
 ```
 
 ### `unauthorized-data-access`
@@ -102,9 +102,9 @@ Shows whether the message content can be read from captured traffic. There is no
 | `sign-only` | authentication without encryption | yes |
 
 ```sh
-./scripts/run_scenario.sh unauthorized-data-access
-./scripts/run_scenario.sh unauthorized-data-access secure
-./scripts/run_scenario.sh unauthorized-data-access sign-only
+./scripts/run_scenario.sh -s unauthorized-data-access
+./scripts/run_scenario.sh -s unauthorized-data-access -v secure
+./scripts/run_scenario.sh -s unauthorized-data-access -v sign-only
 ```
 
 ## Captures
