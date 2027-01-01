@@ -1,0 +1,21 @@
+services:
+  sniffer:
+    environment:
+      VARIANT: foreign-ca
+
+  attacker:
+    environment:
+      ROS_SECURITY_ENABLE: "true"
+      ROS_SECURITY_STRATEGY: Enforce
+      ROS_SECURITY_KEYSTORE: /tmp/attacker_keystore
+      ROS_SECURITY_ENCLAVE_OVERRIDE: /basic_publisher
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        rm -rf /tmp/attacker_keystore
+        ros2 security create_keystore /tmp/attacker_keystore
+        ros2 security create_enclave /tmp/attacker_keystore /basic_publisher
+        sleep 10
+        exec ros2 topic pub --rate 2 --node-name attacker /chatter std_msgs/msg/String '{data: Message from attacker}'

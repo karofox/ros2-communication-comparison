@@ -1,0 +1,4 @@
+services:
+  sniffer:
+    environment:
+      SCENARIO: unauthorized-data-access

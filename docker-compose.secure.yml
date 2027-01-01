@@ -1,19 +1,25 @@
-x-secure: &secure
-  environment:
-    ROS_SECURITY_ENABLE: "true"
-    ROS_SECURITY_STRATEGY: Enforce
-    ROS_SECURITY_KEYSTORE: /keystore
-  volumes:
-    - ./src/basic_keystore/enclaves:/keystore/enclaves:ro
-    - ./src/basic_keystore/public:/keystore/public:ro
+x-secure-environment: &secure-environment
+  ROS_SECURITY_ENABLE: "true"
+  ROS_SECURITY_STRATEGY: Enforce
+  ROS_SECURITY_KEYSTORE: /keystore
+
+x-secure-volumes: &secure-volumes
+  - ./security/basic_keystore/enclaves:/keystore/enclaves:ro
+  - ./security/basic_keystore/public:/keystore/public:ro
 
 services:
   sniffer:
     environment:
-      SCENARIO: secure
+      VARIANT: secure
 
   talker:
-    <<: *secure
-  
+    environment:
+      <<: *secure-environment
+      ROS_SECURITY_ENCLAVE_OVERRIDE: /basic_publisher
+    volumes: *secure-volumes
+
   listener:
-    <<: *secure
+    environment:
+      <<: *secure-environment
+      ROS_SECURITY_ENCLAVE_OVERRIDE: /basic_subscriber
+    volumes: *secure-volumes

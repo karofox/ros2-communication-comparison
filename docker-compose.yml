@@ -15,7 +15,8 @@ services:
     cap_add: [NET_ADMIN, NET_RAW]
     environment:
       INTERFACE: ros2bridge
-      SCENARIO: default
+      SCENARIO: baseline
+      VARIANT: default
     volumes:
       - ./captures:/captures
       - ./scripts/sniff.sh:/sniff.sh:ro
@@ -28,18 +29,11 @@ services:
   talker:
     <<: *ros-node
     build: .
-    command: ros2 run basic_communication talker --ros-args --enclave /basic_publisher
+    command: ros2 run basic_communication talker
 
   listener:
     <<: *ros-node
-    command: ros2 run basic_communication listener --ros-args --enclave /basic_subscriber
-
-  attacker:
-    <<: *ros-node
-    command: bash -c "sleep 10 && exec ros2 run basic_communication listener --ros-args -r __node:=attacker"
-    depends_on:
-      - talker
-      - listener
+    command: ros2 run basic_communication listener
 
 networks:
   rosnet:
