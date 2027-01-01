@@ -93,6 +93,8 @@ for file in "${COMPOSE_FILES[@]}"; do
     [[ "${file}" == "-f" || -f "${file}" ]] || fail "file not found: ${file}"
 done
 
+mkdir -p "captures/${SCENARIO}"
+
 if [[ -n "${TIMEOUT}" ]]; then
     (sleep "${TIMEOUT}" && docker compose "${COMPOSE_FILES[@]}" stop) &
     STOP_PID=$!
@@ -100,3 +102,12 @@ if [[ -n "${TIMEOUT}" ]]; then
 fi
 
 docker compose "${COMPOSE_FILES[@]}" up --force-recreate --remove-orphans
+
+CAPTURE_FILE="captures/$(readlink captures/latest.pcap)"
+LOG_FILE="${CAPTURE_FILE%.pcap}.log"
+
+docker compose "${COMPOSE_FILES[@]}" logs --no-color --timestamps \
+    | sed 's/\x1b\[[0-9;]*m//g' > "${LOG_FILE}"
+
+echo "Capture: ${CAPTURE_FILE}"
+echo "Log: ${LOG_FILE}"

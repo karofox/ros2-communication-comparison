@@ -119,4 +119,9 @@ grep -a -o "Hello, world! [0-9]*" captures/latest.pcap | wc -l
 
 ## Captures
 
-The traffic is saved to `captures/<scenario>/<scenario>_<variant>_<date>.pcap`, with the time in UTC. `captures/latest.pcap` points to the most recent capture. Open the files in Wireshark and use the `rtps` display filter.
+Each run saves two files in `captures/<scenario>/`, with the time in UTC:
+
+- `<scenario>_<variant>_<date>.pcap`: the recorded traffic. Open it in Wireshark and use the `rtps` display filter.
+- `<scenario>_<variant>_<date>.log`: the output of all containers.
+
+`captures/latest.pcap` points to the most recent capture.
