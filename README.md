@@ -23,7 +23,9 @@ ros2 run basic_communication listener --ros-args --enclave /basic_subscriber
 
 ## Running the scenarios
 
-Each scenario starts a talker, a listener, an attacker and a sniffer that records the traffic. Build the image first:
+Each scenario starts a talker, a listener and a sniffer that records the traffic. The unauthorized access scenarios also start an attacker.
+
+Build the image first:
 
 ```sh
 docker compose build
@@ -71,6 +73,22 @@ The attacker publishes `Message from attacker` to the `chatter` topic.
 ./scripts/run_scenario.sh unauthorized-publication secure
 ./scripts/run_scenario.sh unauthorized-publication foreign-ca
 ./scripts/run_scenario.sh unauthorized-publication no-publish-permission
+```
+
+### `tampering`
+
+Shows how messages are protected against modification and impersonation of the sender. There is no attacker. Two listeners are used to show the authentication codes of separate receivers.
+
+| Variant | Message authentication code (MAC) |
+|---|---|
+| `default` | none |
+| `secure` | one common MAC, with a key shared by all receivers |
+| `origin-authentication` | common MAC and a separate MAC for each receiver |
+
+```sh
+./scripts/run_scenario.sh tampering
+./scripts/run_scenario.sh tampering secure
+./scripts/run_scenario.sh tampering origin-authentication
 ```
 
 ## Captures

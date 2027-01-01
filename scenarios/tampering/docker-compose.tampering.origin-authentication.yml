@@ -1,0 +1,14 @@
+x-origin-authentication: &origin-authentication
+  volumes:
+    - ./src/basic_keystore/enclaves/governance.origin-authentication.p7s:/keystore/enclaves/governance.p7s:ro
+
+services:
+  sniffer:
+    environment:
+      VARIANT: origin-authentication
+  
+  talker:
+    <<: *origin-authentication
+  
+  listener:
+    <<: *origin-authentication

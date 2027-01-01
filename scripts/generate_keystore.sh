@@ -12,6 +12,7 @@ docker run --rm \
     -e ROS_DOMAIN_ID=42 \
     -v ./src:/src \
     -v ./security/policies:/policies:ro \
+    -v ./security/governance:/governance:ro \
     ros2-communication-comparison \
     bash -c '
         set -e
@@ -20,4 +21,9 @@ docker run --rm \
             ros2 security create_enclave /src/basic_keystore "$enclave"
             ros2 security create_permission /src/basic_keystore "$enclave" /policies/basic_communication.policy.xml
         done
+        openssl smime -sign -text \
+            -in /governance/governance.origin-authentication.xml \
+            -out /src/basic_keystore/enclaves/governance.origin-authentication.p7s \
+            -signer /src/basic_keystore/public/permissions_ca.cert.pem \
+            -inkey /src/basic_keystore/private/permissions_ca.key.pem
     '
