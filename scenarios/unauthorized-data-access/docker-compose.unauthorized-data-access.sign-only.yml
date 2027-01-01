@@ -6,9 +6,9 @@ services:
   sniffer:
     environment:
       VARIANT: sign-only
-  
+
   talker:
     <<: *sign-only
-  
+
   listener:
     <<: *sign-only

@@ -17,7 +17,7 @@ services:
       <<: *secure-environment
       ROS_SECURITY_ENCLAVE_OVERRIDE: /basic_publisher
     volumes: *secure-volumes
-  
+
   listener:
     environment:
       <<: *secure-environment

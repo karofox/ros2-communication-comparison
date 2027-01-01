@@ -17,9 +17,11 @@ The script creates `security/basic_keystore` with two enclaves. Their permission
 Inside the devcontainer, run each node in a separate terminal:
 
 ```sh
-ros2 run basic_communication talker --ros-args --enclave /basic_publisher 
-ros2 run basic_communication listener --ros-args --enclave /basic_subscriber 
+ros2 run basic_communication talker --ros-args --enclave /basic_publisher
+ros2 run basic_communication listener --ros-args --enclave /basic_subscriber
 ```
+
+The `talker` executable runs the `basic_publisher` node, and the `listener` executable runs the `basic_subscriber` node. Each node has an enclave with the same name.
 
 ## Running the scenarios
 
@@ -37,7 +39,9 @@ Then choose a scenario and a variant:
 ./scripts/run_scenario.sh -s <scenario> [-v <variant>] [-t [seconds]]
 ```
 
-With `-t`, the scenario stops automatically after the given number of seconds (30 if no value is given). Without it, stop the scenario with `Ctrl+C`. Use `--help` to see all options.Without a variant, the script uses `default`, which runs without SROS2. All other variants use SROS2 on the talker and the listener, and require the keystore described in [Generating the keys](#generating-the-keys).
+Without a variant, the script uses `default`, which runs without SROS2. All other variants use SROS2 on the talker and the listener, and require the keystore described in [Generating the keys](#generating-the-keys).
+
+With `-t`, the scenario stops automatically after the given number of seconds (30 if no value is given). Without it, stop the scenario with `Ctrl+C`. Use `--help` to see all options.
 
 To run only the talker, the listener and the sniffer, use `docker compose up`.
 
@@ -105,6 +109,12 @@ Shows whether the message content can be read from captured traffic. There is no
 ./scripts/run_scenario.sh -s unauthorized-data-access
 ./scripts/run_scenario.sh -s unauthorized-data-access -v secure
 ./scripts/run_scenario.sh -s unauthorized-data-access -v sign-only
+```
+
+Count the readable messages in the latest capture:
+
+```sh
+grep -a -o "Hello, world! [0-9]*" captures/latest.pcap | wc -l
 ```
 
 ## Captures

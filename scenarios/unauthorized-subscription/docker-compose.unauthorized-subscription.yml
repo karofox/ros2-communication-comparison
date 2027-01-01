@@ -2,7 +2,7 @@ services:
   sniffer:
     environment:
       SCENARIO: unauthorized-subscription
-  
+
   attacker:
     extends:
       file: docker-compose.yml

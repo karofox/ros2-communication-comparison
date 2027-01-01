@@ -6,9 +6,9 @@ services:
   sniffer:
     environment:
       VARIANT: origin-authentication
-  
+
   talker:
     <<: *origin-authentication
-  
+
   listener:
     <<: *origin-authentication

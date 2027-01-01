@@ -3,8 +3,8 @@
 <package format="3">
   <name>basic_communication</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="k4aro0@gmail.com">Karolina Kozubik</maintainer>
+  <description>Basic publisher and subscriber used to analyze the security of ROS2 communication</description>
+  <maintainer email="karolina.kozubik@gmail.com">Karolina Kozubik</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

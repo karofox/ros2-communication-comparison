@@ -2,7 +2,7 @@ services:
   sniffer:
     environment:
       VARIANT: no-publish-permission
-  
+
   attacker:
     environment:
       ROS_SECURITY_ENABLE: "true"

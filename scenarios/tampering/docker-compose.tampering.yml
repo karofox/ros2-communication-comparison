@@ -2,6 +2,6 @@ services:
   sniffer:
     environment:
       SCENARIO: tampering
-  
+
   listener:
     scale: 2
