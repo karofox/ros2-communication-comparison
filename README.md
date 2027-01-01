@@ -3,15 +3,14 @@ Tools and scenarios for ROS2 communication comparison
 
 ## Generating the keys
 
-To use security options provided by ROS2, generate a keystore and the enclaves in the `src` directory.
+The secured variants require a keystore. Build the image, then generate it from the repository root:
 
 ```sh
-cd ~/ws/src/communication_comparison/src
-export ROS_DOMAIN_ID=42
-ros2 security create_keystore basic_keystore
-ros2 security create_enclave basic_keystore /basic_publisher
-ros2 security create_enclave basic_keystore /basic_subscriber
+docker compose build
+./scripts/generate_keystore.sh
 ```
+
+The script creates `src/basic_keystore` with two enclaves. Their permissions come from `security/policies/basic_communication.policy.xml`: `/basic_publisher` can only publish to `chatter`, and `/basic_subscriber` can only subscribe to it.
 
 ## Running the nodes manually
 
