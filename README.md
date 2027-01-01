@@ -55,6 +55,24 @@ The attacker subscribes to the `chatter` topic and tries to read the messages.
 ./scripts/run_scenario.sh unauthorized-subscription foreign-ca
 ```
 
+### `unauthorized-publication`
+
+The attacker publishes `Message from attacker` to the `chatter` topic.
+
+| Variant | Attacker | Does the listener receive the attacker's messages? |
+|---|---|---|
+| `default` | no credentials | yes |
+| `secure` | no credentials | no |
+| `foreign-ca` | certificate for `/basic_publisher` issued by an untrusted CA | no |
+| `no-publish-permission` | valid `/basic_subscriber` credentials, no permission to publish | no |
+
+```sh
+./scripts/run_scenario.sh unauthorized-publication
+./scripts/run_scenario.sh unauthorized-publication secure
+./scripts/run_scenario.sh unauthorized-publication foreign-ca
+./scripts/run_scenario.sh unauthorized-publication no-publish-permission
+```
+
 ## Captures
 
 The traffic is saved to `captures/<scenario>/<scenario>_<variant>_<date>.pcap`, with the time in UTC. `captures/latest.pcap` points to the most recent capture. Open the files in Wireshark and use the `rtps` display filter.
