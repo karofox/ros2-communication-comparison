@@ -10,9 +10,9 @@ services:
       ROS_SECURITY_KEYSTORE: /keystore
       ROS_SECURITY_ENCLAVE_OVERRIDE: /basic_subscriber
     volumes:
-      - ./src/basic_keystore/enclaves/basic_subscriber:/keystore/enclaves/basic_subscriber:ro
-      - ./src/basic_keystore/enclaves/governance.p7s:/keystore/enclaves/governance.p7s:ro
-      - ./src/basic_keystore/public:/keystore/public:ro
+      - ./security/basic_keystore/enclaves/basic_subscriber:/keystore/enclaves/basic_subscriber:ro
+      - ./security/basic_keystore/enclaves/governance.p7s:/keystore/enclaves/governance.p7s:ro
+      - ./security/basic_keystore/public:/keystore/public:ro
     command: >
       bash -c "sleep 10 &&
       exec ros2 topic pub --rate 2 --node-name basic_subscriber /chatter std_msgs/msg/String '{data: Message from attacker}'"

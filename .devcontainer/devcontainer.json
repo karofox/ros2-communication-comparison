@@ -17,7 +17,7 @@
     "ROS_DOMAIN_ID": "42",
     "ROS_SECURITY_ENABLE": "true",
     "ROS_SECURITY_STRATEGY": "Enforce",
-    "ROS_SECURITY_KEYSTORE": "/home/dev/ws/src/communication_comparison/src/basic_keystore"
+    "ROS_SECURITY_KEYSTORE": "/home/dev/ws/src/communication_comparison/security/basic_keystore"
   },
   "customizations": {
     "vscode": {

@@ -10,7 +10,7 @@ docker compose build
 ./scripts/generate_keystore.sh
 ```
 
-The script creates `src/basic_keystore` with two enclaves. Their permissions come from `security/policies/basic_communication.policy.xml`: `/basic_publisher` can only publish to `chatter`, and `/basic_subscriber` can only subscribe to it.
+The script creates `security/basic_keystore` with two enclaves. Their permissions come from `security/policies/basic_communication.policy.xml`: `/basic_publisher` can only publish to `chatter`, and `/basic_subscriber` can only subscribe to it.
 
 ## Running the nodes manually
 

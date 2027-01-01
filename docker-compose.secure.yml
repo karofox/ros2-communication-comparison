@@ -4,8 +4,8 @@ x-secure: &secure
     ROS_SECURITY_STRATEGY: Enforce
     ROS_SECURITY_KEYSTORE: /keystore
   volumes:
-    - ./src/basic_keystore/enclaves:/keystore/enclaves:ro
-    - ./src/basic_keystore/public:/keystore/public:ro
+    - ./security/basic_keystore/enclaves:/keystore/enclaves:ro
+    - ./security/basic_keystore/public:/keystore/public:ro
 
 services:
   sniffer:
